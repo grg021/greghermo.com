@@ -8,6 +8,7 @@ author:
   picture: '/assets/blog/authors/jj.jpeg'
 ogImage:
   url: '/assets/blog/software-engineering-terminal-cheat-sheet/hannah-joshua-46T6nVjRc2w-unsplash.jpg'
+tags: ['terminal']
 ---
    
 ## Prune local git branch for a project

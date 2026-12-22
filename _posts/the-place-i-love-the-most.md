@@ -9,6 +9,7 @@ author:
 ogImage:
   url: '/assets/blog/the-place-i-love-the-most/01-taal-volcano.png'
 mediumUrl: 'https://greghermo.medium.com/the-place-i-love-the-most-a63f99b5e662'
+tags: ['family']
 ---
 
 You’re my oasis in the scorching sun\

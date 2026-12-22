@@ -107,3 +107,13 @@ tags: ['laravel', 'mysql']
 ```
 
 `coverImage` is optional. If the homepage card crops out the subject, set `coverPosition` (e.g. `'right'`). If the cover also appears in the body, the post page won't show it twice.
+
+`tags` decide where a post shows up, so every post needs at least one. The topic pages, the "More in…" links and the related posts at the end of each post are all built from them; nothing else needs editing. The tags each topic listens for are in `lib/topics.json`:
+
+- **Building NextSet:** `nextset`, `building-in-public`
+- **Software engineering:** `laravel`, `php`, `mysql`, `react`, `ai`, `evals`, `testing`, …
+- **Career and growth:** `careers`, `growth`, `work`, `learning`, …
+- **Back recovery and tennis:** `back-pain`, `tennis`, `fitness`
+- **Faith and family:** `faith`, `family`, `church`
+
+If a tag isn't in that file, add it to the topic it belongs to. Link to an earlier post in the text when it helps the reader (`[text](/posts/<slug>)`): both posts then list each other under Related posts, unless they already sit side by side as next and previous. Use `##` for section headings; three or more give the post an "In this post" list.

@@ -45,7 +45,7 @@ export function getAllPosts(fields: string[] = [], limit = 0, { includeDrafts = 
             if (!fields.includes('draft')) delete post.draft
             return post
         })
-        // sort posts by date in descending order
-        .sort((post1, post2) => (post1.date > post2.date ? -1 : 1))
+        // newest first; posts from the same day keep their file name order
+        .sort((post1, post2) => (post1.date === post2.date ? 0 : post1.date > post2.date ? -1 : 1))
     return limit ? posts.splice(0, limit) : posts;
 }

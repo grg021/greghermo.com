@@ -40,6 +40,7 @@ export function blogPostingSchema(post: Post) {
         mainEntityOfPage: url,
         image: absoluteUrl(post.ogImage?.url || post.coverImage || HOME_OG_IMAGE_URL),
         author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: AUTHOR_NAME, url: SITE_URL },
+        keywords: post.tags,
         isPartOf: { '@id': `${SITE_URL}/posts#blog` },
     }
 }

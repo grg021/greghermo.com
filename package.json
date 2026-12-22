@@ -17,6 +17,7 @@
     "classnames": "^2.5.1",
     "date-fns": "^4.4.0",
     "gray-matter": "^4.0.3",
+    "image-size": "^2.1.0",
     "markdown-it": "^15.0.3",
     "next": "^16.4.5",
     "react": "^19.3.1",

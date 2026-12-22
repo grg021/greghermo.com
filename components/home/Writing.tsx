@@ -1,4 +1,5 @@
 import { format, parseISO } from 'date-fns'
+import { TOPICS, topicPath } from '../../lib/topics'
 import { Post } from '../../lib/types'
 
 /* Writing: the latest posts as open cards, each with its own cover photograph. */
@@ -36,6 +37,15 @@ export default function Writing({ posts }: Props) {
             </a>
           ))}
         </div>
+        <ul className="writing__topics" aria-label="Topics">
+          {TOPICS.map((topic) => (
+            <li key={topic.slug}>
+              <a className="topic-link" href={topicPath(topic.slug)}>
+                {topic.name}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )
