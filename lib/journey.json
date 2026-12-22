@@ -1,0 +1,45 @@
+[
+  {
+    "date": "2026-09-26",
+    "title": "My back gives out again",
+    "text": "I pushed through a tennis final while tired. We won, but a few days later I had trouble tying my own shoes.",
+    "post": "my-low-back-ability-journey"
+  },
+  {
+    "date": "2026-10-14",
+    "title": "Back on court",
+    "text": "My back program was in one app and my tennis training was in my AI chats. None of them knew about the others.",
+    "post": "my-low-back-ability-journey"
+  },
+  {
+    "date": "2026-11-05",
+    "title": "NextSet starts",
+    "text": "The first commit. The idea: the app plays the workout, and the AI I already talk to does the coaching."
+  },
+  {
+    "date": "2026-11-06",
+    "title": "Claude writes a workout, and it lands on my phone",
+    "text": "One day in, the riskiest part worked."
+  },
+  {
+    "date": "2026-11-10",
+    "title": "I take out the app’s own coaching rules",
+    "text": "The app was making coaching decisions in seven places. I removed them all. The app plays and logs, the coach decides."
+  },
+  {
+    "date": "2026-11-20",
+    "title": "What if someone is on the bench?",
+    "text": "I train at home, so I never had to wait for one. Now you can reorder or skip exercises in the middle of a workout."
+  },
+  {
+    "date": "2026-11-30",
+    "title": "The button I said nobody needed",
+    "text": "Then I needed it in my own workout. You can now add an exercise mid-session, and an extra set a day later."
+  },
+  {
+    "date": "2026-12-17",
+    "title": "The coach takes its first test",
+    "text": "I gave it 26 made-up situations, 3 tries each. On planning a single day’s workout, it passed 73 out of 78.",
+    "post": "hill-climbing-my-ai-coach"
+  }
+]

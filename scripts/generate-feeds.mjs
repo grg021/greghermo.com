@@ -34,7 +34,7 @@ const posts = fs
 const topics = JSON.parse(fs.readFileSync(path.join(root, 'lib/topics.json'), 'utf8'))
 const topicPages = topics.flatMap((topic) => {
   const newest = posts.find((p) => p.tags?.some((tag) => topic.tags.includes(tag)))
-  return newest ? [{ loc: `/posts/topics/${topic.slug}`, lastmod: newest.date }] : []
+  return newest ? [{ loc: topic.path ?? `/posts/topics/${topic.slug}`, lastmod: newest.date }] : []
 })
 
 const latest = posts[0]?.date ?? new Date().toISOString()

@@ -11,6 +11,8 @@ export interface PostSummary {
   excerpt: string
   minutes: number
   topics: TopicLink[]
+  coverImage?: string
+  coverPosition?: string
 }
 
 interface IndexedPost extends PostSummary {
@@ -43,14 +45,22 @@ function toIndexed(post: LooseObject): IndexedPost {
     topics: topicsFor(tags).map(({ slug, name }) => ({ slug, name })),
     tags,
     links: linkedSlugs(content),
+    coverImage: post.coverImage as string | undefined,
+    coverPosition: post.coverPosition as string | undefined,
   }
 }
 
-const toSummary = ({ slug, title, date, excerpt, minutes, topics }: IndexedPost): PostSummary => ({
-  slug, title, date, excerpt, minutes, topics,
-})
+const toSummary = (post: IndexedPost): PostSummary => {
+  const { slug, title, date, excerpt, minutes, topics, coverImage, coverPosition } = post
+  // Covers are left out when missing: Next can't serialize undefined props
+  return {
+    slug, title, date, excerpt, minutes, topics,
+    ...(coverImage && { coverImage }),
+    ...(coverPosition && { coverPosition }),
+  }
+}
 
-const FIELDS = ['title', 'date', 'slug', 'excerpt', 'tags', 'content']
+const FIELDS = ['title', 'date', 'slug', 'excerpt', 'tags', 'content', 'coverImage', 'coverPosition']
 
 const indexPosts = (includeDrafts = false) => getAllPosts(FIELDS, 0, { includeDrafts }).map(toIndexed)
 

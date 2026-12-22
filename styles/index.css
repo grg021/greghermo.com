@@ -155,3 +155,9 @@ main > #journey { height: auto; min-height: 0; }
 @media (max-width: 1023px) { #work .work__stack { height: 420px; } }
 @media (max-width: 639px) { #work .work__stack { height: 340px; } }
 #writing .writing__topics { display: flex; flex-wrap: wrap; gap: 0 var(--s-5, 24px); margin-top: var(--s-6, 32px); padding-top: var(--s-4, 16px); border-top: 1px solid var(--line); }
+/* On a wide but short screen the kit's one-screen footer squashes its own button: let it grow instead. */
+@media (min-width: 1280px) and (max-height: 800px) {
+  footer.closing { height: auto; min-height: 100svh; }
+  footer.closing > .wrap { height: auto; }
+  footer.closing .btn { flex-shrink: 0; }
+}
