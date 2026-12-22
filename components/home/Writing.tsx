@@ -25,7 +25,7 @@ export default function Writing({ posts }: Props) {
               {post.coverImage && (
                 <div className="panel panel--top">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="frame__img" src={post.coverImage} alt="" loading="lazy" data-source="client" data-subject="post cover" />
+                  <img className="frame__img" src={post.coverImage} style={{ objectPosition: post.coverPosition }} alt="" loading="lazy" data-source="client" data-subject="post cover" />
                 </div>
               )}
               <p className="t-small muted">

@@ -32,7 +32,7 @@ export default function Index({ allPosts }: Props) {
 }
 
 export function getStaticProps() {
-  const allPosts = getAllPosts(['title', 'date', 'slug', 'excerpt', 'coverImage'], 2)
+  const allPosts = getAllPosts(['title', 'date', 'slug', 'excerpt', 'coverImage', 'coverPosition'], 2)
 
   return {
     props: { allPosts },
