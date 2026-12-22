@@ -2,7 +2,7 @@
 title: 'I Deleted the Smartest Part of My App'
 excerpt: 'Five days into building NextSet, I removed the code that adjusted your workout for you: 3,101 lines out, and about 90 tests with them.'
 coverImage: '/assets/blog/i-deleted-the-smartest-part-of-my-app/cover.jpg'
-date: '2026-12-23T00:00:00.000Z'
+date: '2026-12-22T01:00:00.000Z'
 author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
