@@ -2,7 +2,7 @@
 title: 'My AI Coach Stopped Reading at 2,048 Characters'
 excerpt: 'I wrote 4,915 characters of instructions for the AI coach in NextSet. In Claude, it only saw the first 2,048, and nothing told me.'
 coverImage: '/assets/blog/my-ai-coach-stopped-reading-at-2048-characters/cover.jpg'
-date: '2026-12-30T00:00:00.000Z'
+date: '2026-12-22T03:00:00.000Z'
 author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
