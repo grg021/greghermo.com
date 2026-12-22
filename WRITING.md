@@ -106,4 +106,4 @@ tags: ['laravel', 'mysql']
 ---
 ```
 
-`coverImage` is optional. If the cover also appears in the body, the post page won't show it twice.
+`coverImage` is optional. If the homepage card crops out the subject, set `coverPosition` (e.g. `'right'`). If the cover also appears in the body, the post page won't show it twice.

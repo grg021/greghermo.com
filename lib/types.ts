@@ -5,6 +5,8 @@ export interface LooseObject {
 export interface Post {
     title: string,
     coverImage?: string,
+    /** CSS object-position for the homepage card's crop, e.g. 'right' */
+    coverPosition?: string,
     date: string,
     excerpt: string,
     slug: string,
