@@ -61,6 +61,22 @@ The page is built with the tasteskill kit (`.claude/skills/design-taste-frontend
 - One `.wrap` (1280 wide, 80px gutters on desktop) for header, sections and footer; equal left and right edges.
 - `footer.closing` is the close and the footer in one last screen.
 
+## Reading pages (posts and topics)
+
+- Body text is ink on the white sheet, 18px, at most 62ch wide. Muted is for dates, excerpts and other small print only.
+- The sheet (`.post-sheet`) runs edge to edge on a phone, so its text lines up with the title; from 640 up it is inset with 20px corners.
+- Post titles are smaller than page titles (at most 3.5rem) so the first paragraph starts sooner.
+- Three or more `##` headings give a contents list: a sticky rail from 1280 up, a closed disclosure below that.
+- Topics (`lib/topics.json`) come from a post's tags. `.topic-tab` is the row on /posts and topic pages, `.topic-link` the plain link beside a date.
+- Every post ends with the next and previous post in its main topic, related posts, and a way back to all posts (`lib/posts.ts`).
+
+## The rally (/nextset)
+
+- The NextSet timeline is the flight of a tennis ball over a court-blue band: each stop is a bounce, and the longer the gap in days, the longer and higher the flight. A filled mark is a post, an outlined one a moment.
+- Ball yellow is the ball, the flight already travelled, the post marks and the one main button. The flight ahead is a dotted muted line.
+- It is a sideways scroller, so touch, trackpad, drag, arrow keys and buttons all work, and the list reads without scripts. Under reduced motion the ball moves straight to each stop.
+- `lib/journey.ts` places the stops; `components/nextset/` draws them.
+
 ## Implementation notes
 
 - Kit CSS loads in `pages/_document.tsx` as `@import … layer(kit)`, ordered `theme, base, kit, components, utilities`: the kit beats Tailwind's preflight, and Tailwind utilities can still adjust inner pages. `motion.css` is linked unlayered.

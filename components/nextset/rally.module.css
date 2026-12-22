@@ -1,0 +1,235 @@
+/* The rally. --unit turns track units (lib/journey.ts) into pixels; --anchor is where the ball stands. */
+.band {
+  --unit: 0.86px;
+  --ball: 36px;
+  --edge: max(var(--gut), (100vw - var(--container, 1280px)) / 2);
+  --anchor: calc(var(--edge) + 18px);
+  --ground: 300px;
+  --air: 190px;
+  --top: 36px; /* clear sky for the ball above the highest flight */
+  display: grid;
+  padding-top: var(--nav, 72px);
+  position: relative;
+  overflow: hidden;
+}
+
+.stage {
+  position: relative;
+  min-width: 0;
+  padding-top: var(--top);
+  background: linear-gradient(var(--surface), var(--surface)) bottom / 100% var(--ground) no-repeat;
+}
+
+.intro { padding: 24px var(--edge) 0; }
+.intro h1 {
+  margin: 0;
+  font: var(--display-weight) clamp(2.5rem, 12vw, 4.5rem) / 0.98 var(--font-display);
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.intro p { margin: 12px 0 0; max-width: 36ch; font-size: 1.0625rem; line-height: 1.5; text-wrap: pretty; }
+
+.scroller {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+  outline: none;
+}
+.scroller::-webkit-scrollbar { display: none; }
+.scroller:active { cursor: grabbing; user-select: none; }
+.stage:has(.scroller:focus-visible) { outline: 3px solid var(--accent); outline-offset: -3px; }
+
+/* The strip ends one screen past the last stop, so every stop can reach the ball */
+.strip { width: max-content; padding: 0 calc(100vw - var(--anchor)) 0 var(--anchor); }
+.track {
+  position: relative;
+  width: calc(var(--end) * var(--unit));
+  height: calc(var(--air) + var(--ground));
+}
+
+.flights {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  max-width: none;
+  height: var(--air);
+  overflow: visible;
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 7;
+  stroke-linecap: round;
+}
+.flights path { vector-effect: non-scaling-stroke; }
+.travelled { stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: none; }
+
+/* The painted baseline the ball lands on */
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(var(--ground) - 3px);
+  height: 3px;
+  background: var(--ink);
+  pointer-events: none;
+}
+
+.stops { list-style: none; margin: 0; padding: 0; }
+.stop {
+  position: absolute;
+  top: calc(var(--air) + 28px);
+  left: calc(var(--x) * var(--unit) - 18px);
+  width: calc(320 * var(--unit) - 28px);
+  color: var(--muted);
+  transition: color 0.25s;
+}
+.stop[aria-current] { color: var(--ink); }
+
+/* The mark a ball leaves: filled for a post, an outline for a moment */
+.stop::before {
+  content: "";
+  position: absolute;
+  top: -22px;
+  left: 3px;
+  width: 30px;
+  height: 9px;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+}
+.stop[data-kind="post"]::before { background: var(--accent); border-color: var(--accent); }
+.stop[data-kind="open"]::before { display: none; }
+
+.date { display: flex; gap: 14px; margin: 0; font-size: 0.875rem; font-weight: 500; font-variant-numeric: tabular-nums; }
+.stop h2 {
+  margin: 6px 0 0;
+  font: 500 1.1875rem/1.25 var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
+  padding-bottom: 3px;
+}
+.stop h2 a { text-decoration: underline 1px; text-underline-offset: 4px; }
+.stop h2 a:hover { text-decoration-thickness: 2px; }
+.stop > p:not(.date) { margin: 10px 0 0; font-size: 1rem; line-height: 1.5; text-wrap: pretty; }
+.stop img { width: 100%; aspect-ratio: 1200 / 630; margin-top: 14px; object-fit: cover; border: 1px solid var(--line-strong); border-radius: 4px; }
+.link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: underline 1px; text-underline-offset: 4px; }
+.link:hover { text-decoration-thickness: 2px; }
+.boxed {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  font-weight: 500;
+}
+.boxed:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.links { display: flex; align-items: center; gap: 8px 20px; flex-wrap: wrap; }
+.stop :is(a):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* The ball stands still at the anchor; the strip moves under it */
+.air {
+  position: absolute;
+  bottom: var(--ground);
+  left: var(--anchor);
+  width: 0;
+  height: var(--air);
+  pointer-events: none;
+}
+.ball {
+  position: absolute;
+  bottom: 0;
+  left: calc(var(--ball) / -2);
+  width: var(--ball);
+  height: var(--ball);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+.ball svg { width: 100%; height: 100%; transform: rotate(var(--spin, 0deg)); }
+.ball circle { fill: var(--accent); }
+.ball path { fill: none; stroke: var(--bg); stroke-width: 2; stroke-linecap: round; }
+
+.buttons { display: flex; align-items: center; gap: 8px; padding: 16px var(--edge) 0; }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 32px; min-width: 0; padding: 12px var(--edge) 20px; }
+.buttons :global(.btn) { min-width: 9.5rem; height: 44px; min-height: 0; justify-content: center; }
+.step {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: none;
+  color: var(--ink);
+  cursor: pointer;
+}
+.step svg { width: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.step:hover:not(:disabled) { border-color: var(--ink); }
+.step:disabled { opacity: 0.4; cursor: default; }
+.months { display: flex; gap: 4px; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; max-width: 100%; min-width: 0; margin-left: -10px; }
+.months button {
+  min-height: 44px;
+  padding: 0 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: 500 0.9375rem/1 var(--font-text);
+  white-space: nowrap;
+  cursor: pointer;
+}
+.months button:hover { color: var(--ink); }
+.months button[aria-pressed="true"] { color: var(--accent); }
+.band :is(.step, .months button):focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.note { margin: 0; font-size: 0.875rem; color: var(--muted); }
+
+@media (min-width: 640px) {
+  .band { --unit: 1px; --ball: 44px; --anchor: calc(var(--edge) + 22px); --air: 280px; --ground: 330px; }
+  .stop { left: calc(var(--x) * var(--unit) - 22px); width: 288px; }
+  .stop::before { left: 5px; width: 34px; }
+}
+
+/* Wide screens: the title stands in the empty court before the first bounce and scrolls off with it */
+@media (min-width: 1024px) {
+  .band {
+    --top: 56px;
+    --foot: 92px;
+    --anchor: calc(var(--edge) + 460px);
+    --air: clamp(210px, 100svh - var(--nav, 72px) - var(--top) - var(--ground) - var(--foot), 600px);
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .stage { grid-area: 1 / 1 / 2 / -1; }
+  .intro {
+    position: absolute;
+    z-index: 1;
+    top: calc(var(--nav, 72px) + var(--top));
+    left: var(--edge);
+    width: 400px;
+    padding: 0;
+    pointer-events: none;
+    transform: translateX(calc(var(--scrolled, 0px) * -1));
+  }
+  .buttons { grid-area: 2 / 1; height: var(--foot); padding: 0 0 0 var(--edge); }
+  .more { grid-area: 2 / 2; flex-wrap: nowrap; padding: 0 var(--edge) 0 32px; }
+  /* The last stop has the rest of the court to itself */
+  .stop[data-kind="open"] { width: 560px; }
+  .stop[data-kind="open"] h2 { font: var(--display-weight) 3.5rem/1 var(--font-display); font-stretch: 110%; letter-spacing: -0.03em; }
+  .stop[data-kind="open"] > p { margin-top: 16px; font-size: 1.125rem; }
+  .stop[data-kind="open"] > .links { margin-top: 24px; }
+  .note { margin-left: auto; white-space: nowrap; }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .band { --top: 24px; --foot: 76px; }
+  .intro h1 { font-size: 3rem; }
+  .intro p { font-size: 1rem; }
+}

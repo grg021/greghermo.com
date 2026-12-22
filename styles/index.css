@@ -64,6 +64,72 @@
   .page-top {
     padding-top: calc(var(--nav, 72px) + 48px);
   }
+
+  /* The white reading sheet. On a phone it runs edge to edge, so the text gets the full column
+     and lines up with the title above it. */
+  .post-sheet {
+    margin-inline: calc(var(--gut) * -1);
+    padding-inline: var(--gut);
+  }
+  @media (min-width: 640px) {
+    .post-sheet { margin-inline: 0; padding-inline: 40px; }
+  }
+  @media (min-width: 1024px) {
+    .post-sheet { padding-inline: 64px; }
+  }
+
+  /* Long links and names break instead of pushing the page sideways. */
+  .post-prose { overflow-wrap: anywhere; }
+
+  /* A heading reached from the contents list stops below the fixed nav. */
+  .post-prose :is(h2, h3, h4) {
+    scroll-margin-top: calc(var(--nav, 72px) + 24px);
+  }
+
+  /* The kit outlines anything like [50, 99] or "is an example" in red as a leftover placeholder.
+     In a post that is real text or code, so it stays unmarked. */
+  :is(article, .post-sheet) [data-placeholder] { outline: none; }
+
+  .topic-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    font-weight: 500;
+    color: var(--color-accent);
+    text-underline-offset: 4px;
+  }
+  .topic-link:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+  /* One row that scrolls sideways on a phone, wrapping from 640 up. */
+  .topic-tabs {
+    display: flex;
+    gap: 8px;
+    margin-inline: calc(var(--gut) * -1);
+    padding: 4px var(--gut);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  @media (min-width: 640px) {
+    .topic-tabs { flex-wrap: wrap; margin-inline: 0; padding-inline: 0; overflow: visible; }
+  }
+  .topic-tab {
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 16px;
+    border: 1px solid var(--color-rule);
+    border-radius: 4px;
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-ink);
+  }
+  .topic-tab:hover { border-color: var(--color-ink); }
+  .topic-tab[aria-current] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-ground); }
+
+  .contents-box > summary { list-style: none; }
+  .contents-box > summary::-webkit-details-marker { display: none; }
+  .contents-box[open] > summary svg { transform: rotate(180deg); }
 }
 
 /* Page CSS for the homepage (system.md: only what sits inside a visual, and one --p-h per card group). */
@@ -88,3 +154,10 @@ main > #journey { height: auto; min-height: 0; }
 #work .work__stack { height: 560px; }
 @media (max-width: 1023px) { #work .work__stack { height: 420px; } }
 @media (max-width: 639px) { #work .work__stack { height: 340px; } }
+#writing .writing__topics { display: flex; flex-wrap: wrap; gap: 0 var(--s-5, 24px); margin-top: var(--s-6, 32px); padding-top: var(--s-4, 16px); border-top: 1px solid var(--line); }
+/* On a wide but short screen the kit's one-screen footer squashes its own button: let it grow instead. */
+@media (min-width: 1280px) and (max-height: 800px) {
+  footer.closing { height: auto; min-height: 100svh; }
+  footer.closing > .wrap { height: auto; }
+  footer.closing .btn { flex-shrink: 0; }
+}

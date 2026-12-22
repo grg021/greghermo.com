@@ -1,56 +1,51 @@
-import { useRouter } from 'next/router'
-import ErrorPage from 'next/error'
 import PostBody from '../../components/post-body'
 import PostHeader from '../../components/post-header'
+import PostConnections from '../../components/post-connections'
 import Layout from '../../components/layout'
 import { getPostBySlug, getAllPosts } from '../../lib/api'
-import PostTitle from '../../components/post-title'
+import { Heading, readingMinutes, renderPost } from '../../lib/markdown'
+import { PostConnections as Connections, getConnections } from '../../lib/posts'
 import { blogPostingSchema } from '../../lib/schema'
 import { SITE_NAME } from '../../lib/constants'
-import {Post as PostObj} from '../../lib/types'
+import { TopicLink, topicsFor } from '../../lib/topics'
+import { Post as PostObj } from '../../lib/types'
 
 interface Props {
   post: PostObj
+  html: string
+  headings: Heading[]
+  minutes: number
+  topics: TopicLink[]
+  /** The cover, unless the post already shows it in its text */
+  cover: string | null
+  connections: Connections
 }
 
-export default function Post({ post }: Props) {
-  const router = useRouter()
-  if (!router.isFallback && !post?.slug) {
-    return <ErrorPage statusCode={404} />
-  }
+export default function Post({ post, html, headings, minutes, topics, cover, connections }: Props) {
   return (
-    <Layout meta={post?.slug ? {
-      title: `${post.title} | ${SITE_NAME}`,
-      description: post.excerpt,
-      path: `/posts/${post.slug}`,
-      image: post.ogImage?.url || post.coverImage,
-      type: 'article',
-      publishedTime: post.date,
-      jsonLd: blogPostingSchema(post),
-      noindex: post.draft,
-    } : undefined}>
-      {router.isFallback ? (
-        <PostTitle>Loading…</PostTitle>
-      ) : (
-        <article>
-          <PostHeader
-            title={post.title}
-            coverImage={post.coverImage && !post.content?.includes(post.coverImage) ? post.coverImage : undefined}
-            date={post.date}
-          />
-          <PostBody content={post.content} />
-        </article>
-      )}
+    <Layout
+      meta={{
+        title: `${post.title} | ${SITE_NAME}`,
+        description: post.excerpt,
+        path: `/posts/${post.slug}`,
+        image: post.ogImage?.url || post.coverImage,
+        type: 'article',
+        publishedTime: post.date,
+        jsonLd: blogPostingSchema(post),
+        noindex: post.draft,
+      }}
+    >
+      <article>
+        <PostHeader title={post.title} coverImage={cover ?? undefined} date={post.date} minutes={minutes} topics={topics} />
+        <PostBody html={html} headings={headings} hasCover={cover !== null} />
+      </article>
+      <PostConnections {...connections} />
     </Layout>
   )
 }
 
-interface Params {
-  params: PostObj
-}
-
-export function getStaticProps({ params }: Params) {
-  const post = getPostBySlug(params.slug, [
+export function getStaticProps({ params }: { params: { slug: string } }) {
+  const { content = '', ...post } = getPostBySlug(params.slug, [
     'title',
     'date',
     'slug',
@@ -60,17 +55,18 @@ export function getStaticProps({ params }: Params) {
     'ogImage',
     'coverImage',
     'draft',
+    'tags',
   ]) as PostObj
-  const content = post.content || '';
 
-  return {
-    props: {
-      post: {
-        ...post,
-        content,
-      },
-    },
+  const props: Props = {
+    post,
+    ...renderPost(content),
+    minutes: readingMinutes(content),
+    topics: topicsFor(post.tags).map(({ slug, name }) => ({ slug, name })),
+    cover: post.coverImage && !content.includes(post.coverImage) ? post.coverImage : null,
+    connections: getConnections(params.slug),
   }
+  return { props }
 }
 
 export function getStaticPaths() {
@@ -80,7 +76,7 @@ export function getStaticPaths() {
     paths: posts.map((post) => {
       return {
         params: {
-          slug: post.slug,
+          slug: post.slug as string,
         },
       }
     }),

@@ -9,6 +9,7 @@ author:
 ogImage:
   url: '/assets/blog/vqc-platinum-celebrate-20/01-1-8xnGUkjC9YPrmS8EYSytFQ.jpeg'
 mediumUrl: 'https://greghermo.medium.com/vqc-platinum-celebrate-20-1f6106695bb8'
+tags: ['faith', 'church']
 ---
 
 December 7, 2015 Victory QC celebrated 20 years of God’s faithfulness. From a small group of faithful and hard-working people and now to thousands, gathering in GT Toyota and Regis Center, Katipunan, bound by the Great Commission, to Honor and God and make disciples.

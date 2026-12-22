@@ -8,6 +8,7 @@ author:
   picture: '/assets/blog/authors/jj.jpeg'
 ogImage:
   url: '/assets/blog/career-growth-as-software-developer/learn-software-developer.png'
+tags: ['careers', 'growth']
 ---
    
 For a while now I've been on a constant search for growth and learning. 
