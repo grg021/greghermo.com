@@ -12,7 +12,6 @@ interface Props {
 }
 
 export default function TopicPage({ topic, posts }: Props) {
-  const first = posts[posts.length - 1]
   return (
     <Layout
       meta={{
@@ -24,13 +23,6 @@ export default function TopicPage({ topic, posts }: Props) {
     >
       <PageBand title={topic.name}>
         <p>{topic.description}</p>
-        {topic.journal && posts.length > 1 && (
-          <p className="mt-4">
-            <a className="link" href={`/posts/${first.slug}`}>
-              Start from the first post
-            </a>
-          </p>
-        )}
       </PageBand>
       <TopicNav current={topic.slug} />
       <div className="wrap">
@@ -53,7 +45,7 @@ export function getStaticProps({ params }: { params: { topic: string } }) {
 
 export function getStaticPaths() {
   return {
-    paths: TOPICS.map((t) => ({ params: { topic: t.slug } })),
+    paths: TOPICS.filter((t) => !t.path).map((t) => ({ params: { topic: t.slug } })),
     fallback: false,
   }
 }

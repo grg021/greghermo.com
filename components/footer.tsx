@@ -16,6 +16,7 @@ const COLUMNS = [
   {
     title: 'Projects',
     links: [
+      { href: '/nextset', label: 'Building NextSet' },
       { href: '/ehealth', label: 'eHealth projects' },
       { href: 'https://contactout.com', label: 'ContactOut' },
       { href: 'https://www.boscoffeecalamba.com/', label: 'Bo’s Coffee Calamba' },

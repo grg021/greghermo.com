@@ -8,8 +8,8 @@ export interface Topic {
   slug: string
   name: string
   description: string
-  /** A story told in order: its page offers the first post as a starting point. */
-  journal?: boolean
+  /** A page of its own in place of /posts/topics/<slug> */
+  path?: string
   tags: string[]
 }
 
@@ -17,7 +17,7 @@ export type TopicLink = Pick<Topic, 'slug' | 'name'>
 
 export const TOPICS: Topic[] = data
 
-export const topicPath = (slug: string) => `/posts/topics/${slug}`
+export const topicPath = (slug: string) => TOPICS.find((t) => t.slug === slug)?.path ?? `/posts/topics/${slug}`
 
 /** The topics a post belongs to, in TOPICS order. The first one is its main topic. */
 export function topicsFor(tags: string[] = []): Topic[] {

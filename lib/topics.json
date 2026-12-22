@@ -3,7 +3,7 @@
     "slug": "nextset",
     "name": "Building NextSet",
     "description": "The build journal for NextSet, my workout app: what I tried, what went wrong and what I learned.",
-    "journal": true,
+    "path": "/nextset",
     "tags": ["nextset", "building-in-public"]
   },
   {
