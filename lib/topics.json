@@ -1,0 +1,33 @@
+[
+  {
+    "slug": "nextset",
+    "name": "Building NextSet",
+    "description": "The build journal for NextSet, my workout app: what I tried, what went wrong and what I learned.",
+    "journal": true,
+    "tags": ["nextset", "building-in-public"]
+  },
+  {
+    "slug": "engineering",
+    "name": "Software engineering",
+    "description": "Laravel, databases, testing, AI and the tools I use at work.",
+    "tags": ["laravel", "php", "phpunit", "mysql", "react", "react-native", "expo", "ai", "evals", "testing", "erpnext", "frappe", "terminal", "programming", "engineering", "software-engineer", "software-engineering"]
+  },
+  {
+    "slug": "career",
+    "name": "Career and growth",
+    "description": "Learning, delivering good work and growing as a developer.",
+    "tags": ["careers", "growth", "work", "professional-development", "learning", "education", "training", "software-engineer", "vinteo", "product"]
+  },
+  {
+    "slug": "back-and-tennis",
+    "name": "Back recovery and tennis",
+    "description": "Back surgery, getting strong again and returning to the court.",
+    "tags": ["back-pain", "tennis", "fitness"]
+  },
+  {
+    "slug": "faith-and-family",
+    "name": "Faith and family",
+    "description": "Stories about God, Darla, our kids and our church.",
+    "tags": ["faith", "family", "church", "dedication"]
+  }
+]

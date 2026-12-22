@@ -14,6 +14,8 @@ export interface Post {
     ogImage?: OgImage,
     author?: Author,
     draft?: boolean,
+    /** Decides which topics the post is listed under (lib/topics.json) */
+    tags?: string[],
 }
 
 interface OgImage {
