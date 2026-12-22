@@ -2,7 +2,7 @@
 title: 'I Talked Myself Out of "Add Set," Then Built It Anyway'
 excerpt: 'I asked my AI if anyone really needs to add a set in the middle of a workout. It backed my doubts. Eleven days later I shipped the button.'
 coverImage: '/assets/blog/i-talked-myself-out-of-add-set/cover.jpg'
-date: '2026-12-28T00:00:00.000Z'
+date: '2026-12-22T02:00:00.000Z'
 author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
