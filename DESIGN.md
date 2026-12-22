@@ -1,6 +1,6 @@
 ---
 name: Greg Hermo
-description: An athlete-builder's home base. Chalk-white ground, navy ink, court-blue actions, and one court-blue band where the tennis-ball yellow lives. Built on the tasteskill kit in public/kit.
+description: An athlete-builder's home base. Chalk-white ground, navy ink, court-blue actions, and court-blue grounds where the tennis-ball yellow lives. Built on the tasteskill kit in public/kit.
 colors:
   ground: "#f3f2ec"
   surface: "#e7e6de"
@@ -35,7 +35,7 @@ rounded:
 
 ## Overview
 
-**Direction: the athlete-builder.** Greg trains for code the way he trains for tennis, so the site borrows a tennis palette without drawing a court: chalk-white ground, navy ink, court-blue buttons and links, and a single court-blue band where the ball yellow appears. Archivo, a wide grotesque, carries every word; the hero h1 runs at its full 125% width as the one loud line.
+**Direction: the athlete-builder.** Greg trains for code the way he trains for tennis, so the site borrows a tennis palette without drawing a court: chalk-white ground, navy ink, court-blue buttons and links, and court blue as the only ground where the ball yellow appears. Archivo, a wide grotesque, carries every word; the hero h1 runs at its full 125% width as the one loud line.
 
 The page is built with the tasteskill kit (`.claude/skills/design-taste-frontend`). Its files are copied to `public/kit` and never edited. Everything that differs from the kit is listed below.
 
@@ -52,7 +52,7 @@ The page is built with the tasteskill kit (`.claude/skills/design-taste-frontend
 ## Colour rules
 
 - The interface stays neutral: ground, ink, muted. Court blue is the one accent on light grounds (primary button, links, focus).
-- **Ball yellow lives only on the court-blue band** (`.ground-inverse`): the moment's strong word and the pillar names. Never on the chalk ground: it fails contrast there.
+- **Ball yellow lives only on court blue** (`.ground-inverse`): the moment's strong word, the pillar names, and the NextSet rally. Never on the chalk ground: it fails contrast there.
 - No violet, no gradients, no shadows.
 
 ## Layout rules (from the kit)
@@ -76,6 +76,7 @@ The page is built with the tasteskill kit (`.claude/skills/design-taste-frontend
 - Ball yellow is the ball, the flight already travelled, the post marks and the one main button. The flight ahead is a dotted muted line.
 - It is a sideways scroller, so touch, trackpad, drag, arrow keys and buttons all work, and the list reads without scripts. Under reduced motion the ball moves straight to each stop.
 - `lib/journey.ts` places the stops; `components/nextset/` draws them.
+- The homepage carries the latest 14 stops of the rally small, on one court-blue panel after the hero (`components/home/NextSet.tsx`). The ball flies it once when it comes on screen and then waits to be dragged. It reads the same stops, so a new post or moment shows up there by itself.
 
 ## Implementation notes
 

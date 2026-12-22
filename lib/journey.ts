@@ -40,7 +40,8 @@ const daysBetween = (a: string, b: string) => Math.round((Date.parse(b) - Date.p
 const flightLength = (days: number) => Math.round(Math.min(320 + days * 9, 520))
 const flightHeight = (days: number) => Math.min(0.32 + 0.15 * Math.sqrt(days), 0.97)
 
-export function getJourney(): Journey {
+/** `latest` keeps only that many of the newest stops, for the small drawing on the homepage. */
+export function getJourney(latest?: number): Journey {
   const all = getPostSummaries()
   const topicPosts = getPostSummaries(TOPIC)
   const bySlug = new Map(all.map((p) => [p.slug, p]))
@@ -67,7 +68,7 @@ export function getJourney(): Journey {
     link: { href: `/posts/${p.slug}`, label: 'Read the post' },
   }))
 
-  const ordered = [...fromMoments, ...fromPosts].sort((a, b) => a.date.localeCompare(b.date))
+  const ordered = [...fromMoments, ...fromPosts].sort((a, b) => a.date.localeCompare(b.date)).slice(latest ? -latest : 0)
   let x = 0
   const stops = ordered.map((stop, i) => {
     const days = i < ordered.length - 1 ? daysBetween(stop.date, ordered[i + 1].date) : 0

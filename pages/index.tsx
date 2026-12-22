@@ -1,17 +1,20 @@
 import { personSchema, blogSchema } from '../lib/schema'
 import Layout from '../components/layout'
 import Hero from '../components/home/Hero'
+import NextSet from '../components/home/NextSet'
 import Work from '../components/home/Work'
 import Journey from '../components/home/Journey'
 import Writing from '../components/home/Writing'
 import { getAllPosts } from '../lib/api'
+import { Journey as NextSetJourney, getJourney } from '../lib/journey'
 import { Post } from '../lib/types'
 
 interface Props {
   allPosts: Post[]
+  nextset: Pick<NextSetJourney, 'stops' | 'end'>
 }
 
-export default function Index({ allPosts }: Props) {
+export default function Index({ allPosts, nextset }: Props) {
   return (
     <Layout
       meta={{
@@ -24,6 +27,7 @@ export default function Index({ allPosts }: Props) {
       }}
     >
       <Hero />
+      <NextSet {...nextset} />
       <Work />
       <Journey />
       <Writing posts={allPosts} />
@@ -33,8 +37,10 @@ export default function Index({ allPosts }: Props) {
 
 export function getStaticProps() {
   const allPosts = getAllPosts(['title', 'date', 'slug', 'excerpt', 'coverImage', 'coverPosition'], 2)
+  // More stops than this and the marks run together on a phone
+  const { stops, end } = getJourney(14)
 
   return {
-    props: { allPosts },
+    props: { allPosts, nextset: { stops, end } },
   }
 }

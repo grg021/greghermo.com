@@ -1,6 +1,7 @@
 import { CSSProperties, FocusEvent, KeyboardEvent, MouseEvent, PointerEvent, useCallback, useEffect, useRef, useState } from 'react'
 import { format, parseISO } from 'date-fns'
-import { Journey, JourneyStop } from '../../lib/journey'
+import { Journey } from '../../lib/journey'
+import { VIEW, altitude, flightsOf, pathOf } from './flight'
 import styles from './rally.module.css'
 
 /*
@@ -10,39 +11,12 @@ import styles from './rally.module.css'
  * the kit fixes the height of every section in main.
  */
 type Props = Pick<Journey, 'stops' | 'end'>
-type Flight = { x: number; length: number; height: number; open?: boolean }
 
-const VIEW = 1000 // height of the flight drawing's own units; the CSS sets the real height
-const OPEN_HEIGHT = 0.62
 const PAUSE_ON_STOP = 1500
 const SETTLE_AFTER = 160
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t
 const wait = (ms: number) => new Promise<void>((done) => setTimeout(done, ms))
-
-function flightsOf(stops: JourneyStop[], end: number): Flight[] {
-  return stops.map((s, i) => {
-    const next = stops[i + 1]
-    return next
-      ? { x: s.x, length: next.x - s.x, height: s.height }
-      : { x: s.x, length: end - s.x, height: OPEN_HEIGHT, open: true }
-  })
-}
-
-/** 0 on the ground, 1 at the top of the tallest flight */
-function altitude(flights: Flight[], x: number) {
-  const f = flights.findLast((flight) => flight.x <= x) ?? flights[0]
-  const t = Math.min(Math.max((x - f.x) / f.length, 0), 1)
-  return f.open ? f.height * (1 - (1 - t) ** 2) : 4 * f.height * t * (1 - t)
-}
-
-// A quadratic curve's control point sits at twice the height the curve reaches
-const pathOf = (f: Flight) => {
-  const y = (h: number) => VIEW - h * VIEW
-  return f.open
-    ? `M${f.x} ${VIEW} Q${f.x + f.length / 2} ${y(f.height)} ${f.x + f.length} ${y(f.height)}`
-    : `M${f.x} ${VIEW} Q${f.x + f.length / 2} ${y(2 * f.height)} ${f.x + f.length} ${VIEW}`
-}
 
 const day = (date: string) => format(parseISO(date), 'MMM d')
 const month = (date: string) => date.slice(0, 7)
