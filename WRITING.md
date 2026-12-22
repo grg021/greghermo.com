@@ -117,3 +117,7 @@ tags: ['laravel', 'mysql']
 - **Faith and family:** `faith`, `family`, `church`
 
 If a tag isn't in that file, add it to the topic it belongs to. Link to an earlier post in the text when it helps the reader (`[text](/posts/<slug>)`): both posts then list each other under Related posts, unless they already sit side by side as next and previous. Use `##` for section headings; three or more give the post an "In this post" list.
+
+### The NextSet timeline
+
+Posts in the Building NextSet topic also appear on [/nextset](https://greghermo.com/nextset), on the day they were published, with nothing extra to do. Moments between posts (a decision, a mistake, a first) live in `lib/journey.json`, in date order: `date`, a short `title`, and `text` of one or two sentences (up to about 130 characters). When a post tells the story of a moment, add its slug as `post` and the moment links to it. The page is public, so only add what Greg is happy to publish.
