@@ -1,5 +1,5 @@
 ---
-title: "When My Coach Failed the Test, the Test Was Usually Wrong"
+title: "My AI Coach Failed Its Test, but the Test Was Usually Wrong"
 excerpt: "My AI coach failed 12 of 60 test runs. Eight of those were the test's fault. Here are five ways a test like that goes wrong."
 coverImage: '/assets/blog/when-my-coach-failed-the-test/cover.jpg'
 date: '2026-12-24T01:00:00.000Z'
