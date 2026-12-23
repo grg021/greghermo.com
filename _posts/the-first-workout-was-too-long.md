@@ -1,5 +1,5 @@
 ---
-title: "The First Workout Was Too Long"
+title: "Most Testers Never Finished a Workout in My App"
 excerpt: "24 testers started a workout in my app. 8 got to the end of one. Here is what I think happened, and what I can't prove yet."
 coverImage: '/assets/blog/the-first-workout-was-too-long/cover.jpg'
 date: '2026-12-24T03:00:00.000Z'
@@ -61,7 +61,7 @@ My hunch is that both things are true. A workout made for your day is easier to 
 
 ## What I can't prove
 
-The title says "too long". That's my best guess, not a finding.
+I think the first workouts were too long. That's my best guess, not a finding.
 
 The app didn't ask people why they stopped. Maybe it was the length. Maybe they didn't have a band, or didn't understand an exercise, or only wanted to see the timer. I also haven't changed the length yet, so I have no "after" number to show you.
 
