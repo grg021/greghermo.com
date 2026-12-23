@@ -1,5 +1,5 @@
 ---
-title: "Server Tests: 116 Seconds to 10"
+title: "How I Made My Database Tests 10 Times Faster"
 excerpt: "Every test was starting its own Postgres. Now they share one and empty it in between. Here is the code, and the part to be careful with."
 coverImage: '/assets/blog/server-tests-116-seconds-to-10/cover.jpg'
 date: '2026-12-24T08:00:00.000Z'
