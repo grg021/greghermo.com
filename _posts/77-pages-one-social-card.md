@@ -1,5 +1,5 @@
 ---
-title: "77 Pages, One Social Card"
+title: "Why Every Page on My Next.js Site Had the Same Link Preview"
 excerpt: "Every guide on my site looked the same when you shared it: a card that said NextSet, and nothing about the page."
 coverImage: '/assets/blog/77-pages-one-social-card/cover.jpg'
 date: '2026-12-24T06:00:00.000Z'
