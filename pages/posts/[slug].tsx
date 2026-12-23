@@ -36,7 +36,14 @@ export default function Post({ post, html, headings, minutes, topics, cover, con
       }}
     >
       <article>
-        <PostHeader title={post.title} coverImage={cover ?? undefined} date={post.date} minutes={minutes} topics={topics} />
+        <PostHeader
+          title={post.title}
+          coverImage={cover ?? undefined}
+          coverPosition={post.coverPosition}
+          date={post.date}
+          minutes={minutes}
+          topics={topics}
+        />
         <PostBody html={html} headings={headings} hasCover={cover !== null} />
       </article>
       <PostConnections {...connections} />
@@ -54,6 +61,7 @@ export function getStaticProps({ params }: { params: { slug: string } }) {
     'excerpt',
     'ogImage',
     'coverImage',
+    'coverPosition',
     'draft',
     'tags',
   ]) as PostObj

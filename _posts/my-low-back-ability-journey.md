@@ -1,13 +1,14 @@
 ---
 title: 'My Low Back Ability journey (an honest review)'
 excerpt: 'Four years after back surgery, I hurt my back again. Here is how the Low Back Ability program went for me: what helped, what I missed, and who I think it is for.'
-coverImage: '/assets/blog/my-low-back-ability-journey/lba-october-progress.jpg'
+coverImage: '/assets/blog/my-back-surgery-story/hospital-bed-lbdh.jpg'
+coverPosition: 'bottom'
 date: '2026-11-13T00:00:00.000Z'
 author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
 ogImage:
-  url: '/assets/blog/my-low-back-ability-journey/lba-october-progress.jpg'
+  url: '/assets/blog/my-low-back-ability-journey/hospital-bed-share.jpg'
 tags: ['back-pain', 'tennis', 'fitness']
 ---
 
