@@ -2,9 +2,16 @@ import Image from 'next/image'
 import { format, parseISO } from 'date-fns'
 import { TopicLink, topicPath } from '../lib/topics'
 
-type Props = { title: string; coverImage?: string; date: string; minutes: number; topics: TopicLink[] }
+type Props = {
+  title: string
+  coverImage?: string
+  coverPosition?: string
+  date: string
+  minutes: number
+  topics: TopicLink[]
+}
 
-export default function PostHeader({ title, coverImage, date, minutes, topics }: Props) {
+export default function PostHeader({ title, coverImage, coverPosition, date, minutes, topics }: Props) {
   return (
     <>
       <div className="wrap page-top pb-8 md:pb-12">
@@ -25,7 +32,15 @@ export default function PostHeader({ title, coverImage, date, minutes, topics }:
         <div className="wrap">
           <div className="post-sheet bg-sheet pt-6 sm:rounded-t-[20px] sm:pt-10 md:pt-12">
             <div className="relative mx-auto aspect-[620/340] max-w-3xl overflow-hidden rounded-[8px]">
-              <Image src={coverImage} alt="" fill priority sizes="(min-width: 768px) 48rem, 100vw" className="object-cover" />
+              <Image
+                src={coverImage}
+                alt=""
+                fill
+                priority
+                sizes="(min-width: 768px) 48rem, 100vw"
+                className="object-cover"
+                style={{ objectPosition: coverPosition }}
+              />
             </div>
           </div>
         </div>

@@ -106,7 +106,7 @@ tags: ['laravel', 'mysql']
 ---
 ```
 
-`coverImage` is optional. If the homepage card crops out the subject, set `coverPosition` (e.g. `'right'`). If the cover also appears in the body, the post page won't show it twice.
+`coverImage` is optional. If the homepage card or the post page crops out the subject, set `coverPosition` (e.g. `'right'`). If the cover also appears in the body, the post page won't show it twice.
 
 `tags` decide where a post shows up, so every post needs at least one. The topic pages, the "More in…" links and the related posts at the end of each post are all built from them; nothing else needs editing. The tags each topic listens for are in `lib/topics.json`:
 
