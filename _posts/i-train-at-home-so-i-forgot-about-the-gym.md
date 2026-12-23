@@ -1,5 +1,5 @@
 ---
-title: "I Train at Home, So I Forgot About the Gym"
+title: "I Train at Home, So My Workout App Forgot About Busy Gyms"
 excerpt: "My workout app had no answer for something that happens in every busy gym: someone else is on the bench."
 coverImage: '/assets/blog/i-train-at-home-so-i-forgot-about-the-gym/cover.jpg'
 date: '2026-12-24T02:00:00.000Z'
