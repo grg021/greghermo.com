@@ -1,6 +1,6 @@
 ---
-title: "How I Build an App With Claude, Almost Daily"
-excerpt: "860 of 934 commits were written with Claude. The system behind it is mostly todos in my head and one question: do it now, or park it?"
+title: "How I Build a Fitness App With Claude, Almost Every Day"
+excerpt: "Claude writes most of the code. The system behind it is mostly todos in my head and one question: do it now, or park it?"
 coverImage: '/assets/blog/how-i-build-an-app-with-claude/cover.jpg'
 date: '2026-12-24T04:00:00.000Z'
 author:
