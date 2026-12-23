@@ -1,5 +1,5 @@
 ---
-title: "From Idea to Claude Writing My Workout, in About a Day"
+title: "How I Got Claude to Send a Workout to My Phone, in About a Day"
 excerpt: "On November 5 I had a brainstorm and an empty repo. By 6:17 the next morning, Claude had written a workout and it was on my phone."
 coverImage: '/assets/blog/from-idea-to-claude-writing-my-workout/cover.jpg'
 date: '2026-12-24T00:00:00.000Z'
