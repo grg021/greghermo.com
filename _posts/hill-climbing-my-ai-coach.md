@@ -104,7 +104,7 @@ Two more lessons came out of it:
 
 So before I blame the coach, I now check that the athlete showed up. 😅
 
-These rules aren't in the app yet either.
+These rules started going live in NextSet the same evening. The check-in changes from the climb above are still waiting for their test.
 
 ## What I still haven't solved
 
