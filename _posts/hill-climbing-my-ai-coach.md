@@ -85,6 +85,27 @@ Here are the passes for each version: all 58 runs, the 20 from the set-aside cas
 
 What I do have is a coach that keeps its check-ins short more often, and one that sometimes moves an athlete up a level when they've earned it (2 out of 5 tries, where version 3 got 0). It isn't in the app yet. A few late fixes still need their own test run, and I know what happens when I skip that part. 😅
 
+## Update: a clear win, and a silent athlete
+
+_Added on December 23._
+
+The next day I tested a different change: new rules for training around matches. Go lighter on legs the day before a hard singles match, for example, but keep the leg work if it's only a social doubles hit.
+
+I ran the old and new versions side by side, 3 times per case. On the 10 match-day cases, the old one passed 12 of 30. The new one passed 28 of 30. That's far outside the noise.
+
+It's not magic, though. I wrote those cases to check the new rules, so the old version was always going to struggle. The score says the coach follows my rules. It doesn't say my rules are right.
+
+The week-planning cases are my "don't break anything else" check. They went from 18 to 17 out of 19, so about the same.
+
+Two more lessons came out of it:
+
+- **The coach can't count days.** In the first round, it sometimes treated Wednesday as two days before a Saturday match (2 of 9 tries). I rewrote the rule to go by the date, and it passed 10 out of 10.
+- **The test was wrong again.** My athlete is also played by an AI, and in 17 of 49 runs on each side, it never replied. The coach asked a good question, got silence, and was graded on half a conversation. All 4 failures left in the new version were runs like that. Now an empty reply gets one retry, and if it's still empty, the run is thrown out and done again.
+
+So before I blame the coach, I now check that the athlete showed up. 😅
+
+These rules started going live in NextSet the same evening. The check-in changes from the climb above are still waiting for their test.
+
 ## What I still haven't solved
 
 - **My cases are made up.** The video recommends real questions from real users, with personal details removed. I'm not there yet.
