@@ -1,5 +1,5 @@
 ---
-title: "Why the Typing Stuttered on Android"
+title: "Why My Typing Animation Stuttered on Android, and How I Fixed It"
 excerpt: "A small typing animation came out in bursts on Android. The fix was to stop typing, and slide a cover off the text instead."
 coverImage: '/assets/blog/why-the-typing-stuttered-on-android/cover.jpg'
 date: '2026-12-24T07:00:00.000Z'
