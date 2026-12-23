@@ -1,5 +1,5 @@
 ---
-title: 'My AI Coach Went From 52% to 78%, and I Never Touched the Coach'
+title: 'I Tried Claude Hill Climbing on My AI Coach'
 excerpt: 'What I learned about evals and hill climbing while testing the AI coach in NextSet, including the day most of the failures turned out to be the fault of my tests.'
 coverImage: '/assets/blog/hill-climbing-my-ai-coach/test-paper-steps.jpg'
 date: '2026-12-22T00:00:00.000Z'
