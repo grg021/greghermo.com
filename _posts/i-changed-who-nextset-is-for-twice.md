@@ -1,5 +1,5 @@
 ---
-title: "I Changed Who NextSet Is For, Twice"
+title: "I Changed Who My Workout App Is For, Twice"
 excerpt: "Lifters in November, weekend athletes on December 13, people who already use AI six days later. The app stayed mostly the same."
 coverImage: '/assets/blog/i-changed-who-nextset-is-for-twice/cover.jpg'
 date: '2026-12-24T05:00:00.000Z'
