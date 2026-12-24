@@ -2,6 +2,8 @@
 title: 'Senior Engineer at ContactOut'
 excerpt: 'Our 2022 job post for senior engineers at ContactOut: the engineering values, the product direction and the tech stack.'
 date: '2022-06-04T04:50:04.000Z'
+# Greg's choice, 2026-12-24: the page stays up for old links, but out of lists, the feed and search
+draft: true
 author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
