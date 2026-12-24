@@ -1,6 +1,6 @@
 ---
 title: 'Two sides of a coin — active listening and delivering (thriving in a high growth start-up as an engineer)'
-excerpt: 'ContactOut is a high-growth remote-first start-up company.'
+excerpt: 'Two things stand out most for how a career goes in a high-growth start-up: how you receive a ticket, and how you deliver on it.'
 coverImage: '/assets/blog/two-sides-of-a-coin-active-listening-and-delivering/01-1-lZJN3XJp20Rk2KOX49Ywbg.jpeg'
 date: '2022-08-22T14:00:27.000Z'
 author:
@@ -12,9 +12,7 @@ tags: ['growth', 'engineering', 'careers']
 mediumUrl: 'https://greghermo.medium.com/two-sides-of-a-coin-active-listening-and-delivering-thriving-in-a-high-growth-start-up-as-an-76f0e401fe38'
 ---
 
-## Two sides of a coin — active listening and delivering (thriving in a high growth start-up as an engineer)
-
-![](/assets/blog/two-sides-of-a-coin-active-listening-and-delivering/01-1-lZJN3XJp20Rk2KOX49Ywbg.jpeg)
+![A coin standing on its edge](/assets/blog/two-sides-of-a-coin-active-listening-and-delivering/01-1-lZJN3XJp20Rk2KOX49Ywbg.jpeg)
 
 ContactOut is a high-growth remote-first start-up company.
 
@@ -60,14 +58,7 @@ The other part is the ability to deliver. Following through on your commitment. 
 
 **Case Study — Restrict user feature**
 
-Ticket — [https://contactout.atlassian.net/browse/GRASS-190](https://contactout.atlassian.net/browse/GRASS-190)
-
-Stacked PRs
-
-- [1] [https://github.com/contactout/contactout_website/pull/2757](https://github.com/contactout/contactout_website/pull/2757)
-- [2] [https://github.com/contactout/contactout_website/pull/2769](https://github.com/contactout/contactout_website/pull/2769)
-- [3] [https://github.com/contactout/contactout_website/pull/2771](https://github.com/contactout/contactout_website/pull/2771)
-- [ext] [https://github.com/contactout/extension_app/pull/341](https://github.com/contactout/extension_app/pull/341)
+One ticket, delivered as four stacked PRs: three for the website and one for the extension.
 
 This is a recent task I worked on that gives Sales Rep the ability to restrict a user and show an in-app message to the chrome extension. Planning started around June 28, 2022 and the feature was already live on August 8, 2022.
 
@@ -88,7 +79,7 @@ This is a recent task I worked on that gives Sales Rep the ability to restrict a
 - Used Stacked PR to ensure smooth code review process separating out the back-end and front-end
 - QA — Created a demo video to explain the whole process of restricting a user and the expected outcome as well as different use-cases
 
-Overall, very happy with how things turned out. Looking back, the most impactful step for me would be the planning part. There have been times where the last 10% of the project often takes as long as the first 90%. Having a good and thorough understanding leads to better planning and execution.
+Overall, very happy with how things turned out. Looking back, the most impactful step for me would be the planning part. There have been times where the last 10% of the project often takes as long as the first 90%. Having a good and thorough understanding leads to [better planning and execution](/posts/the-art-of-under-promising-and-over-delivering-delivering-your-best-work).
 
 _“Of all the skills of leadership, listening is the most valuable — and one of the least understood. Most captains of industry listen only sometimes, and they remain ordinary leaders. But a few, the great ones, never stop listening. That’s how they get word before anyone else of unseen problems and opportunities.”_
 

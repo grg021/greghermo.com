@@ -80,8 +80,9 @@ The page is built with the tasteskill kit (`.claude/skills/design-taste-frontend
 
 ## Implementation notes
 
-- Kit CSS loads in `pages/_document.tsx` as `@import … layer(kit)`, ordered `theme, base, kit, components, utilities`: the kit beats Tailwind's preflight, and Tailwind utilities can still adjust inner pages. `motion.css` is linked unlayered.
-- Kit scripts (`system.js`, `motion.js`, `layout.js`, `diagrams/mount.js`) are injected after hydration in `pages/_app.tsx`. Page-to-page links are plain `<a>`, so every page load reruns them.
+- Kit CSS is imported in `styles/index.css` with `layer(kit)`, ordered `theme, base, kit, components, utilities`: the kit beats Tailwind's preflight, and Tailwind utilities can still adjust inner pages. `motion.css` is imported unlayered. It all ships as one minified file, so don't link kit stylesheets from a page.
+- Archivo is served from the site by `next/font` (`pages/_app.tsx`). Use `next/image` for photos; pictures in posts get their smaller sizes from `lib/markdown.ts`.
+- Kit scripts (`system.js`, `motion.js`, `layout.js`, `diagrams/mount.js`) are injected after hydration in `pages/_app.tsx`, the diagram one only on a page with a `[data-diagram]`. Page-to-page links are plain `<a>`, so every page load reruns them.
 - Tailwind scans only `pages`, `components` and `lib`, minus `components/home`, `header.tsx` and `footer.tsx`. Those files use kit classes (`grid`, `start-7`, `span-6`) that share names with Tailwind utilities.
 - Inner pages (About, eHealth, posts) use Tailwind tokens mapped to the same palette in `styles/index.css` (`ground`, `sheet`, `ink`, `muted`, `accent`, `rule`, `night`), plus `.display` and `.meta`.
 

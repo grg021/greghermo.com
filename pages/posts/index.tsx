@@ -1,5 +1,4 @@
 import { blogSchema } from '../../lib/schema'
-import { SITE_NAME } from '../../lib/constants'
 import Layout from '../../components/layout'
 import PageBand from '../../components/page-band'
 import PostList from '../../components/post-list'
@@ -14,7 +13,7 @@ export default function Posts({ posts }: Props) {
   return (
     <Layout
       meta={{
-        title: `Writing | ${SITE_NAME}`,
+        title: 'Writing on software, tennis and faith | Greg Hermo',
         description: 'Articles by Greg Hermo on building NextSet, software engineering, career growth, back recovery, faith and family.',
         path: '/posts',
         jsonLd: blogSchema,

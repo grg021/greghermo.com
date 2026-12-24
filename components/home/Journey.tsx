@@ -22,7 +22,12 @@ export default function Journey() {
         <h2 id="journey-h" className="t-label">
           A Pascal maze game, then four priorities
         </h2>
-        <p className="mo-wh__text">
+        {/* The moment splits its text into a span per word, so screen readers get the sentence whole */}
+        <p className="sr-only">
+          In high school I wrote a two-level game in Pascal and Turbo C: a maze with hidden obstacles and a boss fight
+          against a dragon. I still learn fastest by building.
+        </p>
+        <p className="mo-wh__text" aria-hidden="true">
           In high school I wrote a two-level game in Pascal and Turbo C: a maze with hidden obstacles and a boss fight
           against a <strong>dragon</strong>. I still learn fastest by building.
         </p>

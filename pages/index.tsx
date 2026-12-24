@@ -1,4 +1,4 @@
-import { personSchema, blogSchema } from '../lib/schema'
+import { personSchema, blogSchema, websiteSchema } from '../lib/schema'
 import Layout from '../components/layout'
 import Hero from '../components/home/Hero'
 import NextSet from '../components/home/NextSet'
@@ -23,7 +23,7 @@ export default function Index({ allPosts, nextset }: Props) {
           'Greg Hermo builds Laravel and React apps at ContactOut, health information systems with Ateneo, and runs Bo’s Coffee Calamba with his wife.',
         path: '/',
         type: 'profile',
-        jsonLd: [personSchema, blogSchema],
+        jsonLd: [websiteSchema, personSchema, blogSchema],
       }}
     >
       <Hero />

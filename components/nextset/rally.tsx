@@ -1,4 +1,5 @@
 import { CSSProperties, FocusEvent, KeyboardEvent, MouseEvent, PointerEvent, useCallback, useEffect, useRef, useState } from 'react'
+import Image from 'next/image'
 import { format, parseISO } from 'date-fns'
 import { Journey } from '../../lib/journey'
 import { VIEW, altitude, flightsOf, pathOf } from './flight'
@@ -351,8 +352,7 @@ export default function Rally({ stops, end }: Props) {
                     <h2>{s.kind === 'post' ? <a href={s.link.href}>{s.title}</a> : s.title}</h2>
                     {s.text && <p>{s.text}</p>}
                     {s.image && (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img src={s.image} alt="" loading="lazy" style={{ objectPosition: s.imagePosition }} />
+                      <Image src={s.image} alt="" width={1200} height={630} sizes="320px" style={{ objectPosition: s.imagePosition }} />
                     )}
                     {s.kind === 'moment' && s.link && (
                       <a className={styles.link} href={s.link.href} aria-label={`${s.link.label}: ${s.title}`}>
@@ -371,7 +371,7 @@ export default function Rally({ stops, end }: Props) {
                   <h2>Still in the air</h2>
                   <p>I work on NextSet almost daily, so there’s more coming.</p>
                   <p className={styles.links}>
-                    <a className={styles.boxed} href="https://gonextset.com/?ref=blog">
+                    <a className={styles.boxed} href="https://www.gonextset.com/?ref=blog">
                       Try NextSet
                     </a>
                     <a className={styles.link} href="/feed.xml">

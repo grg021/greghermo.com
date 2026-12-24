@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { format, parseISO } from 'date-fns'
 import { TOPICS, topicPath } from '../../lib/topics'
 import { Post } from '../../lib/types'
@@ -25,8 +26,17 @@ export default function Writing({ posts }: Props) {
             <a className="card card--open span-6" href={`/posts/${post.slug}`} key={post.slug}>
               {post.coverImage && (
                 <div className="panel panel--top">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="frame__img" src={post.coverImage} style={{ objectPosition: post.coverPosition }} alt="" loading="lazy" data-source="client" data-subject="post cover" />
+                  <Image
+                    className="frame__img"
+                    src={post.coverImage}
+                    width={1200}
+                    height={675}
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    style={{ objectPosition: post.coverPosition }}
+                    alt=""
+                    data-source="client"
+                    data-subject="post cover"
+                  />
                 </div>
               )}
               <p className="t-small muted">

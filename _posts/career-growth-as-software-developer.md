@@ -62,7 +62,7 @@ I do plan to go through most of these but its not enough for me to really truly 
 
 I have to use it and actually practice what I learned.
 
-![Clean Code](/assets/blog/career-growth-as-software-developer/clean-code.jpeg)
+![Cartoon: the only valid measurement of code quality is WTFs per minute, few behind the good code door and many behind the bad one](/assets/blog/career-growth-as-software-developer/clean-code.jpeg)
 
 **The approach I plan to take**
 

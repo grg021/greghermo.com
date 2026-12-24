@@ -1,6 +1,6 @@
 ---
 title: 'Terminal Cheat Sheet'
-excerpt: 'A collection of helpful terminal commands.'
+excerpt: 'A one-line terminal command to prune the local git branches of a project after their remote branch is gone.'
 coverImage: '/assets/blog/software-engineering-terminal-cheat-sheet/hannah-joshua-46T6nVjRc2w-unsplash.jpg'
 date: '2023-03-21T22:40:32.169Z'
 author:

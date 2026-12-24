@@ -1,5 +1,6 @@
 import fs from 'fs'
 import { join } from 'path'
+import { getImageProps } from 'next/image'
 import MarkdownIt from 'markdown-it'
 import { imageSize } from 'image-size'
 
@@ -31,13 +32,29 @@ function localImageSize(src: string) {
   }
 }
 
+/** The text column in pixels: 62ch at its widest (components/post-body.tsx). */
+const COLUMN = 660
+
+/** Smaller copies of a photo, so a phone doesn't download the full-size file. */
+function responsiveSources(src: string, width: number, height: number) {
+  // Never shown wider than the picture itself, so small screenshots stay their own size
+  const sizes = `(min-width: 768px) ${Math.min(width, COLUMN)}px, min(${width}px, 100vw)`
+  const { props } = getImageProps({ src, alt: '', width, height, sizes })
+  return { src: props.src, srcset: props.srcSet, sizes }
+}
+
 /** Renders a post at build time and returns its h2 headings for the contents list. */
 export function renderPost(content: string): { html: string; headings: Heading[] } {
   const tokens = md.parse(content, {})
   const headings: Heading[] = []
   const used = new Set<string>()
 
+  // The page's h1 is the title, so a post that starts lower than ## is moved up to it
+  const levels = tokens.filter((t) => t.type === 'heading_open').map((t) => Number(t.tag[1]))
+  const lift = Math.max(Math.min(...levels, 6) - 2, 0)
+
   tokens.forEach((token, i) => {
+    if (lift && /^heading_(open|close)$/.test(token.type)) token.tag = `h${Number(token.tag[1]) - lift}`
     if (token.type === 'heading_open') {
       const text = (tokens[i + 1].children ?? [])
         .filter((t) => t.type === 'text' || t.type === 'code_inline')
@@ -55,10 +72,14 @@ export function renderPost(content: string): { html: string; headings: Heading[]
       if (child.type !== 'image') continue
       child.attrSet('loading', 'lazy')
       child.attrSet('decoding', 'async')
-      const size = localImageSize(String(child.attrGet('src') ?? ''))
+      const src = String(child.attrGet('src') ?? '')
+      const size = localImageSize(src)
       if (size) {
         child.attrSet('width', String(size.width))
         child.attrSet('height', String(size.height))
+        for (const [name, value] of Object.entries(responsiveSources(src, size.width, size.height))) {
+          child.attrSet(name, value)
+        }
       }
     }
   })

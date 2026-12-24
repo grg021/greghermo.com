@@ -1,6 +1,6 @@
 ---
 title: 'Senior Engineer at ContactOut'
-excerpt: 'Our leadership team consists of Harvard University and London Business School alumni, who have previously built NASDAQ listed businesses. Our investors include 500 Startups and…'
+excerpt: 'Our 2022 job post for senior engineers at ContactOut: the engineering values, the product direction and the tech stack.'
 date: '2022-06-04T04:50:04.000Z'
 author:
   name: Greg Hermo
@@ -9,7 +9,7 @@ tags: ['laravel', 'software-engineer', 'react', 'php']
 mediumUrl: 'https://greghermo.medium.com/senior-engineer-at-contactout-405c78e3eb0d'
 ---
 
-## Hi, we’re [ContactOut](http://contactout.com/). B2B professionals use ContactOut to get conversations going with key people. They like it. We’re used by 76% of the Fortune 500.
+## Hi, we’re [ContactOut](https://contactout.com). B2B professionals use ContactOut to get conversations going with key people. They like it. We’re used by 76% of the Fortune 500.
 
 Our leadership team consists of Harvard University and London Business School alumni, who have previously built NASDAQ listed businesses. Our investors include 500 Startups and Blackbird Ventures.
 
@@ -32,7 +32,7 @@ It means that when reviewing Pull Requests, you only accept it if you are happy 
 
 [Santosh Sharan](https://www.linkedin.com/in/ssharan/) — Co-CEO: Built Zoominfo to $80m revenue and went on to list on the NASDAQ at $30 billion. ex-President at Apollo.io, ex-COO at Lead Genius. Harvard University MS Computer Science, London Business School MBA.
 
-[Rob Liu](http://linkedin.com/in/robliu) — Founder & Co-CEO : Built[ Deals Extra](http://dealsextra.com.au/) to $4m revenue at age 22. 500 Startups, Startmate mentor, Blackbird Ventures and Hustle Fund Limited Partner, Angel investor, UNSW Computer Science / Law. Blog’s I’ve written:[ Life Purpose](https://medium.com/the-post-grad-survival-guide/what-should-i-do-with-my-life-ffd638cc2753) 200k+ views and[ Work Ethic](http://lifeclub.org/p/work-ethic)
+[Rob Liu](https://www.linkedin.com/in/robliu) — Founder & Co-CEO : Built[ Deals Extra](http://dealsextra.com.au/) to $4m revenue at age 22. 500 Startups, Startmate mentor, Blackbird Ventures and Hustle Fund Limited Partner, Angel investor, UNSW Computer Science / Law. Blog’s I’ve written:[ Life Purpose](https://medium.com/the-post-grad-survival-guide/what-should-i-do-with-my-life-ffd638cc2753) 200k+ views and[ Work Ethic](http://lifeclub.org/p/work-ethic)
 
 Peter Deng — CTO: Ex-Microsoft
 

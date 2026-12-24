@@ -1,6 +1,6 @@
 ---
 title: 'Frappe ERPNext 14 — backup and restore'
-excerpt: 'Backup a live site and restore in a local docker setup.'
+excerpt: 'How I back up a live ERPNext 14 site and restore it in a local Docker setup, with the bench commands I used.'
 date: '2023-01-08T23:01:48.000Z'
 author:
   name: Greg Hermo

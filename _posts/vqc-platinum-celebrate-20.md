@@ -1,6 +1,6 @@
 ---
 title: 'VQC Platinum — Celebrate 20'
-excerpt: 'December 7, 2015 Victory QC celebrated 20 years of God’s faithfulness. From a small group of faithful and hard-working people and now to thousands, gathering in GT Toyota and…'
+excerpt: 'December 7, 2015: Victory QC celebrated 20 years of God’s faithfulness, with a show to honor the leaders and volunteers of the church.'
 coverImage: '/assets/blog/vqc-platinum-celebrate-20/01-1-8xnGUkjC9YPrmS8EYSytFQ.jpeg'
 date: '2015-12-09T14:00:03.000Z'
 author:
@@ -32,10 +32,10 @@ A world class the show by Ogie and Regine!
 
 Darla and I serve at the 4PM Service as ushers at GT Toyota, UP Diliman
 
-![](/assets/blog/vqc-platinum-celebrate-20/01-1-8xnGUkjC9YPrmS8EYSytFQ.jpeg)
+![Darla and me, each holding a Platinum Celebrate 20 card](/assets/blog/vqc-platinum-celebrate-20/01-1-8xnGUkjC9YPrmS8EYSytFQ.jpeg)
 
 ### QC to Katipunan
 
 Victory QC will now be known as Victory Katipunan. QC is such a large and influential city, it’s exciting to think about how God will work on the next years to come.
 
-[Home](http://victoryqc.org/)
+[Home](https://church.victory.org.ph/katipunan)

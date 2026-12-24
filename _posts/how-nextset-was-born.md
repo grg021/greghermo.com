@@ -7,7 +7,7 @@ author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
 ogImage:
-  url: '/assets/blog/how-nextset-was-born/family-tennis.jpg'
+  url: '/assets/blog/how-nextset-was-born/share.jpg'
 tags: ['nextset', 'fitness', 'tennis', 'building-in-public']
 ---
 
@@ -97,7 +97,7 @@ If you know someone who works out at home, goes to the gym, or trains for a part
 
 You can check it out here:
 
-👉 [gonextset.com](https://gonextset.com)
+👉 [gonextset.com](https://www.gonextset.com)
 
 **One question for those of you who work out regularly: what's your biggest challenge when it comes to managing your training? Staying consistent, knowing what workouts to do, or adjusting your workouts around work, sports, and everyday life?**
 

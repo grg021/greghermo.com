@@ -89,13 +89,16 @@ const PROJECTS = [
   },
 ]
 
+// An id can't hold the spaces some project names have
+const projectId = (name: string) => `project-${name.replace(/\W+/g, '-')}`
+
 export default function EHealth() {
   return (
     <Layout
       meta={{
-        title: 'eHealth | Greg Hermo',
+        title: 'eHealth systems in the Philippines | Greg Hermo',
         description:
-          'Health information systems Greg Hermo has built with Dr. Dennis B. Batangan and the Ateneo Institute of Philippine Culture since 2011: eHealth.ph, eHATID, MuPLoMT, eTSI NOVuS, TaMaHRRiND and eMHPRe UHC.',
+          'Six health information systems Greg Hermo has worked on with Dr. Dennis B. Batangan and Ateneo since 2011, from eHealth.ph and eHATID to eMHPRe UHC.',
         path: '/ehealth',
         type: 'profile',
         jsonLd: personSchema,
@@ -123,9 +126,9 @@ export default function EHealth() {
                 className="[display:grid] gap-x-10 gap-y-4 border-b border-rule py-12 md:py-16 lg:grid-cols-[12rem_minmax(0,1fr)]"
               >
                 <p className="display tabular text-3xl text-accent md:text-4xl">{p.year}</p>
-                <article aria-labelledby={`project-${p.name}`}>
+                <article aria-labelledby={projectId(p.name)}>
                   {/* Acronyms keep their own casing (eMHPRe, TaMaHRRiND), so no forced caps here. */}
-                  <h2 id={`project-${p.name}`} className="display text-[clamp(1.75rem,3.4vw,2.75rem)] normal-case">
+                  <h2 id={projectId(p.name)} className="display text-[clamp(1.75rem,3.4vw,2.75rem)] normal-case">
                     {p.name}
                   </h2>
                   <p className="mt-2 max-w-measure text-lg text-muted">{p.fullName}</p>

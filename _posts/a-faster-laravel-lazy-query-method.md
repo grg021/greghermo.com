@@ -1,6 +1,6 @@
 ---
 title: 'A faster Laravel Lazy Query Method'
-excerpt: 'When working with big numbers of data in MySQL (10M+ records) or 300GB+ sized database tables, we often would reach for lazyById or lazy'
+excerpt: 'Laravel’s lazyById and lazy can get slow on MySQL tables with 10M+ records. Here is a faster lazy method that uses late row lookups.'
 coverImage: '/assets/blog/a-faster-laravel-lazy-query-method/01-1-rdEvdbDI02uFzwz3JSNX5Q.png'
 date: '2022-11-24T01:27:19.000Z'
 author:
@@ -12,7 +12,7 @@ tags: ['mysql', 'laravel']
 mediumUrl: 'https://greghermo.medium.com/a-faster-laravel-lazy-query-method-d08d2587d2d7'
 ---
 
-![Taken from stackoverflow](/assets/blog/a-faster-laravel-lazy-query-method/01-1-rdEvdbDI02uFzwz3JSNX5Q.png)
+![Chart: query time climbs steeply as the MySQL offset goes from 1 to 10 million](/assets/blog/a-faster-laravel-lazy-query-method/01-1-rdEvdbDI02uFzwz3JSNX5Q.png)
 
 _Taken from [stackoverflow](https://stackoverflow.com/questions/4481388/why-does-mysql-higher-limit-offset-slow-the-query-down)_
 

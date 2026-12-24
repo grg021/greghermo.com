@@ -106,7 +106,11 @@ tags: ['laravel', 'mysql']
 ---
 ```
 
-`coverImage` is optional. If the homepage card or the post page crops out the subject, set `coverPosition` (e.g. `'right'`). If the cover also appears in the body, the post page won't show it twice.
+`excerpt` is also the description under the title in Google: one whole sentence that says what the post gives the reader, at most 160 characters. The search title is the post's title, with "| Greg Hermo" after it when both fit in 60 characters.
+
+After a change readers would notice (not a typo), add `updated: '<date>'` under `date`, so search engines see it.
+
+`coverImage` is optional. For link previews, `ogImage` should be a landscape picture, ideally 1200 by 630. If the homepage card or the post page crops out the subject, set `coverPosition` (e.g. `'right'`). If the cover also appears in the body, the post page won't show it twice.
 
 `tags` decide where a post shows up, so every post needs at least one. The topic pages, the "More in…" links and the related posts at the end of each post are all built from them; nothing else needs editing. The tags each topic listens for are in `lib/topics.json`:
 
@@ -116,7 +120,7 @@ tags: ['laravel', 'mysql']
 - **Back recovery and tennis:** `back-pain`, `tennis`, `fitness`
 - **Faith and family:** `faith`, `family`, `church`
 
-If a tag isn't in that file, add it to the topic it belongs to. Link to an earlier post in the text when it helps the reader (`[text](/posts/<slug>)`): both posts then list each other under Related posts, unless they already sit side by side as next and previous. Use `##` for section headings; three or more give the post an "In this post" list.
+If a tag isn't in that file, add it to the topic it belongs to. Link to an earlier post in the text when it helps the reader (`[text](/posts/<slug>)`): both posts then list each other under Related posts, unless they already sit side by side as next and previous. Give every image a description between the brackets (`![what it shows](/assets/…)`) for people who can't see it. Use `##` for section headings; three or more give the post an "In this post" list.
 
 ### The NextSet timeline
 

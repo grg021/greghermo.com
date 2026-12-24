@@ -56,7 +56,7 @@ I merged it that same afternoon. The design had started that morning.
 
 This wasn't a free win.
 
-**The coach has to know more now.** If no code is capping the weight, the coach's instructions need to say how to raise it safely, and the coach has to actually read them. That came back to test me about two weeks later (a story for another post).
+**The coach has to know more now.** If no code is capping the weight, the coach's instructions need to say how to raise it safely, and the coach has to actually read them. That came back to test me about two weeks later ([a story for another post](/posts/my-ai-coach-stopped-reading-at-2048-characters)).
 
 **Deleted features live on in other places.** The website was still describing things the app no longer did. I had to fix that the same day.
 

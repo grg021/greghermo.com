@@ -30,11 +30,13 @@ const posts = fs
   .filter((p) => !p.draft)
   .sort((a, b) => (a.date === b.date ? 0 : a.date > b.date ? -1 : 1))
 
+const changed = (post) => post.updated ?? post.date
+
 // Same rule as lib/topics.ts: a post is in a topic when they share a tag
 const topics = JSON.parse(fs.readFileSync(path.join(root, 'lib/topics.json'), 'utf8'))
 const topicPages = topics.flatMap((topic) => {
   const newest = posts.find((p) => p.tags?.some((tag) => topic.tags.includes(tag)))
-  return newest ? [{ loc: topic.path ?? `/posts/topics/${topic.slug}`, lastmod: newest.date }] : []
+  return newest ? [{ loc: topic.path ?? `/posts/topics/${topic.slug}`, lastmod: changed(newest) }] : []
 })
 
 const latest = posts[0]?.date ?? new Date().toISOString()
@@ -50,7 +52,7 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 ${[
   ...staticPages,
   ...topicPages,
-  ...posts.map((p) => ({ loc: `/posts/${p.slug}`, lastmod: p.date })),
+  ...posts.map((p) => ({ loc: `/posts/${p.slug}`, lastmod: changed(p) })),
 ]
   .map(
     ({ loc, lastmod }) =>

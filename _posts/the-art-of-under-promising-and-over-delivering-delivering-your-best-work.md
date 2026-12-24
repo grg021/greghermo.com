@@ -1,6 +1,6 @@
 ---
 title: 'The Art of Under Promising and Over Delivering: Delivering Your Best Work'
-excerpt: 'My name is Greg and I am a professional software engineer. Being a professional means not only are you good with what you do but you are consistently delivering high-quality…'
+excerpt: 'Setting realistic expectations first, then going beyond them, has helped me consistently deliver my best work as a software engineer.'
 coverImage: '/assets/blog/the-art-of-under-promising-and-over-delivering-delivering-your-best-work/01-1-2OJ7AE8076R7_SQgnOebTQ.jpeg'
 date: '2023-02-14T03:39:04.000Z'
 author:
@@ -28,7 +28,7 @@ The first step to under promising and over delivering is to set realistic expect
 
 Under promising does not mean bloating your estimates or short-changing your client. Understandably though it can feel that way if not communicated properly. Adding buffer to your estimates to account for unknowns or risks or even unexpected ad-hoc tasks is often times not considered in the table. It is a professionals’ job to identify these and bring these up in the conversion or planning session.
 
-As a software engineer, I’ve found that asking the right questions is key to understanding project requirements and setting realistic expectations. This includes identifying unknowns, assessing risks, and understanding project complexity. By doing so, I can provide a more accurate estimate of the time and effort required to complete a project or a ticket.
+As a software engineer, I’ve found that [asking the right questions](/posts/two-sides-of-a-coin-active-listening-and-delivering) is key to understanding project requirements and setting realistic expectations. This includes identifying unknowns, assessing risks, and understanding project complexity. By doing so, I can provide a more accurate estimate of the time and effort required to complete a project or a ticket.
 
 😰 Now if you find yourself a breaking a sweat, or a bit un-nerved or anxious, reading this first part, you are not alone and I fully understand. Just know that it is part of the process. Once you have established trust and a good reputation, this will feel more natural, so hang in there. 😃
 
