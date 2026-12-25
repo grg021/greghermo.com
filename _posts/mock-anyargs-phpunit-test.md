@@ -1,6 +1,6 @@
 ---
 title: 'Mock AnyArgs PHPUnit Test'
-excerpt: 'Unit tests are indeed super helpful but sometimes it is challenging to build them. As much as possible we want to keep them focused and simple. In my case, I made a change to…'
+excerpt: 'How I used Mockery’s AnyArgs to test only the parameter I cared about, when another one was a final class that could not be easily mocked.'
 coverImage: '/assets/blog/mock-anyargs-phpunit-test/01-1-9y-Xl3m-aDUaHYvVZ-d8WQ.png'
 date: '2022-10-28T03:36:40.000Z'
 author:
@@ -17,7 +17,7 @@ In my case, I made a change to our company search service for it to support pagi
 
 However, the class I was mocking had other parameters. One in particular, the Search parameter which was a final class and could not be easily mocked.
 
-![](/assets/blog/mock-anyargs-phpunit-test/01-1-9y-Xl3m-aDUaHYvVZ-d8WQ.png)
+![The test error: Mockery found no matching handler, because the Search object was not the one it expected](/assets/blog/mock-anyargs-phpunit-test/01-1-9y-Xl3m-aDUaHYvVZ-d8WQ.png)
 
 Stepping back, I really did not need to mock this argument as the only argument I was interested on is the third one to ensure that I am passing the correct page.
 

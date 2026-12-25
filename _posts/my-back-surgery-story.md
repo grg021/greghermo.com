@@ -5,6 +5,8 @@ date: '2026-11-06T00:00:00.000Z'
 author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
+ogImage:
+  url: '/assets/blog/my-low-back-ability-journey/hospital-bed-share.jpg'
 tags: ['back-pain', 'faith', 'family']
 ---
 
@@ -65,7 +67,7 @@ Two weeks earlier I couldn't find a position to sleep in. A day after surgery, I
 
 To be honest, the recovery was almost instant. A day after surgery I was walking okay, and I could already work. I took it easy for about 6 weeks, just walking, before doing any other exercise.
 
-After that I got into basketball, then into tennis.
+After that I got into basketball, then into [tennis](/posts/how-nextset-was-born).
 
 Two years later, on my 37th birthday, I played tennis in the morning and basketball in the evening. I love physical activity, and I'm grateful to God for restoring my health and letting me enjoy an active life again.
 

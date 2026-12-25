@@ -1,4 +1,4 @@
-import { personSchema } from '../lib/schema'
+import { profileSchema } from '../lib/schema'
 import Layout from '../components/layout'
 import PageBand from '../components/page-band'
 import WorkLink from '../components/work-link'
@@ -84,10 +84,10 @@ export default function About() {
   return (
     <Layout meta={{
         title: 'About | Greg Hermo',
-        description: 'About Greg Hermo: Senior Software Engineer at ContactOut, Laravel and React developer, UP Computer Science graduate, co-founder of Bo’s Coffee Calamba, husband, father and tennis player from Laguna, Philippines.',
+        description: 'Greg Hermo is a software engineer at ContactOut, co-founder of Bo’s Coffee Calamba, husband, father and tennis player in Laguna, Philippines.',
         path: '/about',
         type: 'profile',
-        jsonLd: personSchema,
+        jsonLd: profileSchema,
       }}>
 
       <PageBand title="About">

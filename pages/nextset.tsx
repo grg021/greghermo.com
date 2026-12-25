@@ -1,4 +1,4 @@
-import { SITE_NAME } from '../lib/constants'
+import { pageTitle } from '../lib/constants'
 import Layout from '../components/layout'
 import PostList from '../components/post-list'
 import Rally from '../components/nextset/rally'
@@ -8,7 +8,7 @@ export default function NextSetPage({ stops, end, posts }: Journey) {
   return (
     <Layout
       meta={{
-        title: `Building NextSet: the journey so far | ${SITE_NAME}`,
+        title: pageTitle('Building NextSet: the journey so far'),
         description:
           'A timeline of building NextSet, my workout app: how it started, what went wrong, what I learned, and every post about it.',
         path: '/nextset',

@@ -8,6 +8,8 @@ export interface Post {
     /** CSS object-position for the crop on cards and the post page, e.g. 'right' */
     coverPosition?: string,
     date: string,
+    /** When the text last changed in a way readers would notice */
+    updated?: string,
     excerpt: string,
     slug: string,
     content?: string,

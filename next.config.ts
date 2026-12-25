@@ -17,7 +17,13 @@ const nextConfig: NextConfig = {
     return Promise.resolve([{ source: '/posts/topics/nextset', destination: '/nextset', permanent: true }])
   },
   headers() {
-    return Promise.resolve([{ source: '/:path*', headers: securityHeaders }])
+    // Files in public/ keep their names when they change, so they are cached for a day rather than for good
+    const cached = [{ key: 'Cache-Control', value: 'public, max-age=86400, stale-while-revalidate=604800' }]
+    return Promise.resolve([
+      { source: '/:path*', headers: securityHeaders },
+      { source: '/assets/:path*', headers: cached },
+      { source: '/kit/:path*', headers: cached },
+    ])
   },
 }
 

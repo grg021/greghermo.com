@@ -1,4 +1,16 @@
+/*
+ * The kit (public/kit, never edited) sits in its own cascade layer between Tailwind's base (preflight)
+ * and its utilities: the kit beats the reset, and inner pages can still adjust it with utility classes.
+ * motion.css stays outside the layers, because its hovers have to beat both.
+ */
+@layer theme, base, kit, components, utilities;
 @import 'tailwindcss' source(none);
+@import '../public/kit/system.css' layer(kit);
+@import '../public/kit/ui/cards.css' layer(kit);
+@import '../public/kit/layout/layout.css' layer(kit);
+@import '../public/kit/icons/icon.css' layer(kit);
+@import '../public/kit/diagrams/diagram.css' layer(kit);
+@import '../public/kit/motion/motion.css';
 @plugin '@tailwindcss/typography';
 
 /* The homepage, header and footer are built from the kit's classes (grid, start-7, span-6 ...), some of
@@ -10,10 +22,22 @@
 @source not "../components/header.tsx";
 @source not "../components/footer.tsx";
 
-/*
- * Tailwind tokens for the inner pages, mapped onto the kit's palette (see DESIGN.md).
- * The kit itself (public/kit) is loaded in pages/_document.tsx in the `kit` layer.
- */
+/* The kit's palette and type (tasteskill deal, see DESIGN.md). --font-archivo comes from pages/_app.tsx. */
+:root {
+  --p-bg: #f3f2ec; --p-surface: #e7e6de; --p-ink: #0e1b2c; --p-muted: #55606d;
+  --p-accent: #1f4f8a; --p-accent-ink: #f3f2ec; --p-action: #1f4f8a; --p-action-ink: #f3f2ec;
+  --p-inv-bg: #173a63; --p-inv-surface: #1f4675; --p-inv-ink: #f3f2ec; --p-inv-muted: #c3cedb;
+  --p-inv-accent: #dff04a; --p-inv-accent-ink: #0e1b2c; --p-inv-action: #dff04a; --p-inv-action-ink: #0e1b2c;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-text: var(--font-archivo), system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.025em;
+  --display-tracking-xl: -0.035em;
+  --display-stretch: 110%;
+  --ly-scale: 0.9;
+}
+
+/* Tailwind tokens for the inner pages, mapped onto the kit's palette (see DESIGN.md). */
 @theme {
   --color-ground: #f3f2ec;
   --color-surface: #e7e6de;
@@ -25,8 +49,8 @@
   --color-night: #173a63;
   --color-night-ink: #f3f2ec;
 
-  --font-display: "Archivo", system-ui, sans-serif;
-  --font-sans: "Archivo", system-ui, sans-serif;
+  --font-display: var(--font-archivo), system-ui, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
 
   --container-page: 1280px;
   --container-measure: 62ch;

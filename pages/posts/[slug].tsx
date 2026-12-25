@@ -5,9 +5,9 @@ import Layout from '../../components/layout'
 import { getPostBySlug, getAllPosts } from '../../lib/api'
 import { Heading, readingMinutes, renderPost } from '../../lib/markdown'
 import { PostConnections as Connections, getConnections } from '../../lib/posts'
-import { blogPostingSchema } from '../../lib/schema'
-import { SITE_NAME } from '../../lib/constants'
-import { TopicLink, topicsFor } from '../../lib/topics'
+import { blogPostingSchema, breadcrumbSchema } from '../../lib/schema'
+import { pageTitle } from '../../lib/constants'
+import { TopicLink, topicPath, topicsFor } from '../../lib/topics'
 import { Post as PostObj } from '../../lib/types'
 
 interface Props {
@@ -25,13 +25,22 @@ export default function Post({ post, html, headings, minutes, topics, cover, con
   return (
     <Layout
       meta={{
-        title: `${post.title} | ${SITE_NAME}`,
+        title: pageTitle(post.title),
+        shareTitle: post.title,
         description: post.excerpt,
         path: `/posts/${post.slug}`,
         image: post.ogImage?.url || post.coverImage,
         type: 'article',
         publishedTime: post.date,
-        jsonLd: blogPostingSchema(post),
+        modifiedTime: post.updated,
+        jsonLd: [
+          blogPostingSchema(post),
+          breadcrumbSchema([
+            ['Writing', '/posts'],
+            ...topics.slice(0, 1).map((t): [string, string] => [t.name, topicPath(t.slug)]),
+            [post.title, `/posts/${post.slug}`],
+          ]),
+        ],
         noindex: post.draft,
       }}
     >
@@ -55,6 +64,7 @@ export function getStaticProps({ params }: { params: { slug: string } }) {
   const { content = '', ...post } = getPostBySlug(params.slug, [
     'title',
     'date',
+    'updated',
     'slug',
     'author',
     'content',

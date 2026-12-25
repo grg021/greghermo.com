@@ -1,4 +1,5 @@
-import { SITE_NAME } from '../../../lib/constants'
+import { pageTitle } from '../../../lib/constants'
+import { breadcrumbSchema } from '../../../lib/schema'
 import Layout from '../../../components/layout'
 import PageBand from '../../../components/page-band'
 import PostList from '../../../components/post-list'
@@ -15,10 +16,11 @@ export default function TopicPage({ topic, posts }: Props) {
   return (
     <Layout
       meta={{
-        title: `${topic.name} | ${SITE_NAME}`,
+        title: pageTitle(topic.name),
         description: topic.description,
         path: topicPath(topic.slug),
         noindex: posts.length === 0,
+        jsonLd: breadcrumbSchema([['Writing', '/posts'], [topic.name, topicPath(topic.slug)]]),
       }}
     >
       <PageBand title={topic.name}>

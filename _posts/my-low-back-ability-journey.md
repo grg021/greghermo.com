@@ -95,6 +95,6 @@ And if you want a plan that changes with your sport and your schedule, you'll pr
 
 ## What I did next
 
-I wanted everything in one place, so I built **NextSet: AI Workout Tracker** ([gonextset.com](https://gonextset.com/?ref=blog)). I wrote about why in Why I built NextSet.
+I wanted everything in one place, so I built **NextSet: AI Workout Tracker** ([gonextset.com](https://www.gonextset.com/?ref=blog)). I wrote about why in [How NextSet Was Born](/posts/how-nextset-was-born).
 
 _I'm not a doctor or a physio. This is my own experience, not medical advice. If your back hurts, see a professional._

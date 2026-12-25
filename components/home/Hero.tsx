@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import { MAIN_ACTION } from '../header'
 
 /*
@@ -45,14 +46,14 @@ export default function Hero() {
           </div>
           <div className="hero__media span-6 start-7">
             {/* The 400px original, upscaled 4x with Real-ESRGAN and blended with a plain resize to keep skin texture. A real photo 1300px+ wide should replace it. */}
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
+            <Image
               src="/assets/img/greghermo-portrait-1300.jpg"
               width={1300}
               height={1248}
               alt="Greg Hermo smiling and giving a thumbs up in a running shirt"
               style={{ ['--ly-pos' as string]: '50% 35%' }}
-              fetchPriority="high"
+              preload
+              sizes="(min-width: 1024px) 50vw, 100vw"
               data-source="client"
               data-subject="portrait of Greg"
             />

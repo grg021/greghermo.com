@@ -39,7 +39,7 @@ These didn't:
 
 For a workout coach, that's not the fine print.
 
-The timing made it worse. About two weeks earlier, I had removed the weight limits from the app itself, so that the coach could make those calls.
+The timing made it worse. About two weeks earlier, I had [removed the weight limits from the app itself](/posts/i-deleted-the-smartest-part-of-my-app), so that the coach could make those calls.
 
 ## The limits aren't the same everywhere
 
