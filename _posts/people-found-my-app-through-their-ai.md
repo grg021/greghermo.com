@@ -39,7 +39,7 @@ It's also a very comfortable explanation, because there's nothing for me to fix.
 
 ## What my app told them
 
-When you ask your AI for a workout, it asks NextSet for your program first. If you don't have one yet, NextSet answers with this:
+When you ask your AI for a workout, it asks NextSet for your program first. If you didn't have one yet, NextSet answered with this:
 
 > This account has no program yet. Open the Nextset app and finish setting up (or sync once), then try again.
 
@@ -47,9 +47,9 @@ When you ask your AI for a workout, it asks NextSet for your program first. If y
 
 Now read it as someone who just found us inside Claude. Open the app? Which app?
 
-NextSet is still in testing. To get it on your phone you need an invite, and you ask for one on our website. The message doesn't say any of that. No link, no mention of an invite. It's a door with a sign that says "please use the other door", and no arrow. 🤦
+NextSet is still in testing. To get it on your phone you need an invite, and you ask for one on our website. The message didn't say any of that. No link, no mention of an invite. It was a door with a sign that said "please use the other door", and no arrow. 🤦
 
-I understand how it happened. The message was written for someone who has the app and hasn't finished setting it up. For that person it's a perfectly good message. My hunch is that we never pictured someone arriving from the other side.
+I understand how it happened. The message was written for someone who has the app and hasn't finished setting it up. For that person it was a perfectly good message. My hunch is that we never pictured someone arriving from the other side.
 
 ## What I can't say
 
@@ -59,11 +59,13 @@ What I can say is that anyone who did want to continue had to work out the next 
 
 ## The fix
 
-It hasn't gone in yet, so I have no "after" to show you.
+The smallest version was one better sentence: the app is in testing, here's where to ask for an invite. The bigger question was whether someone should be able to start in the AI and get something useful before they have the app at all.
 
-The smallest version is one better sentence: the app is in testing, here's where to ask for an invite, and here's what you can do in the meantime. The bigger question is whether someone should be able to start in the AI and get something useful before they have the app at all.
+We went with the bigger one. Since December 27, someone who arrives through their AI can plan a workout straight away, and the AI is told to explain where to get the app.
 
-I'll count again after we change it.
+I tried it that afternoon with a brand new account. Claude asked me a few questions, then planned and saved a dumbbell workout. What I haven't tested is the next step: installing the app on a phone and finding that workout there.
+
+So I have no "after" to show you yet. I'll count again once people have had time to use it.
 
 ## If your product has more than one door
 
