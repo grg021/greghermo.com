@@ -2,7 +2,7 @@
 title: "People Found My App Through Their AI. Most Never Opened It"
 excerpt: "23 people connected their AI to my workout app before opening the app itself. 18 never opened it. Then I read what my app was telling them."
 coverImage: '/assets/blog/people-found-my-app-through-their-ai/cover.jpg'
-date: '2026-12-26T02:00:00.000Z'
+date: '2027-01-01T02:00:00.000Z'
 author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
