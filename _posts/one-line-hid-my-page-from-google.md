@@ -2,7 +2,7 @@
 title: 'One Line Hid My Page From Google'
 excerpt: 'I blocked /mcp in robots.txt, and it kept my new page out of Google too. Here is why it happened, the one-character fix, and how to check your own site.'
 coverImage: '/assets/blog/one-line-hid-my-page-from-google/cover.jpg'
-date: '2026-12-26T03:00:00.000Z'
+date: '2027-01-01T00:00:00.000Z'
 author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
