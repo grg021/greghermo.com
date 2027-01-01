@@ -2,7 +2,7 @@
 title: "My AI Coach Couldn't Count the Days to Saturday"
 excerpt: "I asked for a light Friday before a Saturday match. In 2 of 9 tests, my AI coach lightened Wednesday too. Here's what happened and what fixed it."
 coverImage: '/assets/blog/my-ai-coach-couldnt-count-the-days/cover.jpg'
-date: '2026-12-26T01:00:00.000Z'
+date: '2027-01-01T01:00:00.000Z'
 author:
   name: Greg Hermo
   picture: '/assets/blog/authors/jj.jpeg'
